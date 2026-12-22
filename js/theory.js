@@ -9,7 +9,7 @@ export const norm = n => { n = mod12(n); return n > 6 ? n - 12 : n; };   // -5..
 
 // Chord grammar: root, quality, extension, sus, alterations/adds, slash bass
 const NOTE = '[A-G](?:#|b)?';
-const CHORD = new RegExp(`^(${NOTE})(maj|Maj|min|M|m|dim|aug|\\+|°|ø|-)?(6\\/9|69|13|11|9|7|6|5|4|2)?(sus2|sus4|sus)?((?:add\\d{1,2}|[b#]\\d{1,2}|\\((?:add|[b#])?\\d{1,2}(?:,\\s*(?:add|[b#])?\\d{1,2})*\\))*)(?:\\/(${NOTE}))?$`);
+const CHORD = new RegExp(`^(${NOTE})(maj|Maj|min|M|m|dim|aug|\\+|°|ø|-)?(6\\/9|69|13|11|9|7|6|5|4|2)?(sus2|sus4|sus)?((?:(?:add[b#]?|[b#])\\d{1,2}|\\((?:add)?[b#]?\\d{1,2}(?:,\\s*(?:add)?[b#]?\\d{1,2})*\\))*)(?:\\/(${NOTE}))?$`);
 export const NC = /^N\.?C\.?$/i;
 export const parse = c => { const m = c.match(CHORD); return m && { root: m[1], q: m[2] || '', ext: m[3] || '', sus: m[4] || '', alts: m[5] || '', bass: m[6] || '' }; };
 export const isChord = t => CHORD.test(t);
@@ -47,10 +47,10 @@ export function intervals(p) {
   if (p.ext === '11') { set.add(seventh); set.add(17); }
   if (p.ext === '13') { set.add(seventh); set.add(21); }
   const DEG = { 2: 2, 4: 5, 5: 7, 6: 9, 9: 14, 11: 17, 13: 21 };
-  for (const [, acc, d] of p.alts.matchAll(/(add|[b#])?(\d{1,2})/g)) {
+  for (const [, add, acc, d] of p.alts.matchAll(/(add)?([b#])?(\d{1,2})/g)) {
     const base = DEG[d]; if (base == null) continue;
     const v = base + (acc === 'b' ? -1 : acc === '#' ? 1 : 0);
-    if (+d === 5) { set.delete(fifth); set.add(v); } else set.add(v);
+    if (+d === 5 && !add) { set.delete(fifth); set.add(v); } else set.add(v);
   }
   let iv = [...set].sort((a, b) => a - b);
   if (iv.length > 4 && iv.includes(7)) iv = iv.filter(x => x !== 7);  // drop the 5th to keep it playable
