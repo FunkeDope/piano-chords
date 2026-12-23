@@ -32,17 +32,6 @@ export const ROOT_HUE = [WHEEL.C, 40, WHEEL.D, 78, WHEEL.E, WHEEL.F, 195, WHEEL.
 export const hueOf = c => { const p = parse(c); return p ? ROOT_HUE[PC[p.root]] : 0; };
 export const isExt = c => { const p = parse(c); return !!p && !!((p.ext && p.ext !== '5') || p.sus || p.alts || /dim|aug|\+|°|ø/.test(p.q)); };
 
-// 7ths and up (7, maj7, 9, 11, 13, ø) are shaded more strongly than the other extras (add9, 6, sus, dim...)
-const isSeventh = p => /^(7|9|11|13)$/.test(p.ext) || p.q === 'ø';
-// how a chord looks everywhere: root = hue, extras = tint, slash bass = line in the bass note's colour
-export function chordLook(c) {
-  const p = parse(c), slash = !!p && !!p.bass && PC[p.bass] !== PC[p.root];
-  return {
-    cls: (isExt(c) ? ' ext' : '') + (p && isSeventh(p) ? ' ext7' : '') + (slash ? ' slash' : ''),
-    style: `--h:${hueOf(c)}` + (slash ? `;--hb:${ROOT_HUE[PC[p.bass]]}` : ''),
-  };
-}
-
 export function intervals(p) {
   const q = p.q, minor = isMinor(q), dim = /^(dim|°)$/.test(q), half = q === 'ø', aug = /^(aug|\+)$/.test(q), maj = /^(maj|Maj|M)$/.test(q);
   if (p.ext === '5') return [0, 7];

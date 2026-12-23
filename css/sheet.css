@@ -5,13 +5,8 @@
 .ly{color:oklch(var(--L) var(--C) var(--h))}
 #kbSel{max-width:100%}
 body.plain .ly{color:inherit;background:none}
-.ch.ext,.ly.ext{background:oklch(.7 .14 var(--h) / .16)}
-/* text leans towards the page text colour so it stays readable on the stronger tint */
-.ch.ext7,.ly.ext7{background:oklch(.7 .14 var(--h) / .36);color:color-mix(in oklab,oklch(var(--L) var(--C) var(--h)) 70%,var(--fg))}
+.ch.ext,.ly.ext{background:oklch(.7 .14 var(--h) / .22)}
 .ch.ext{border-radius:3px}
-/* slash chord: underline in the bass note's colour */
-.ly.slash{text-decoration:underline 2px oklch(var(--L) var(--C) var(--hb));text-underline-offset:4px}
-body.plain .ly.slash{text-decoration:none}
 /* key bar: transpose, chord shapes, walks, keyboard size */
 .trbar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--mut);contain:inline-size;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .trbar[hidden]{display:none}
@@ -41,7 +36,6 @@ body.practicing #sheet .ch,body.practicing #sheet .ly{cursor:pointer}
 .sec{color:var(--mut)}
 .ch{--c:oklch(var(--L) var(--C) var(--h));}
 .ch{color:var(--c);font-weight:800;cursor:pointer;text-decoration:underline 2px;text-underline-offset:3px}
-.ch.slash:not(.on){text-decoration:underline 3px oklch(var(--L) var(--C) var(--hb))}
 .ch.on{background:var(--c);color:var(--bg);text-decoration:none}
 .ly.on{outline:2px solid oklch(var(--L) var(--C) var(--h));outline-offset:1px;border-radius:2px}
 body.from-card #sheet .ch:not(.on),body.from-card #sheet .ly:not(.on),body.from-card #sheet .tab,body.from-card #sheet .notes{opacity:.25}
