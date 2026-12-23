@@ -1,6 +1,8 @@
 /* Chord cards: keyboard diagrams, inversion badge, tap-to-peek */
 .card{--c:oklch(var(--L) var(--C) var(--h));width:var(--fit,var(--cw));flex:none;padding:4px 6px 6px;border:3px solid var(--c);border-radius:8px}
-.card.ext{background:oklch(.7 .14 var(--h) / .22)}
+.card.ext{background:oklch(.7 .14 var(--h) / .16)}
+.card.ext7{background:oklch(.7 .14 var(--h) / .36)}
+.card.slash{border-bottom-color:oklch(var(--L) var(--C) var(--hb))}
 .card{transition:opacity .12s,transform .12s,box-shadow .12s}
 .cards:has(.card.on) .card:not(.on){opacity:.25}
 .card.on{transform:scale(1.04);box-shadow:0 0 0 4px var(--c),0 0 24px 4px oklch(.7 .16 var(--h) / .7);background:oklch(.7 .14 var(--h) / .28);z-index:1;position:relative}

@@ -1,5 +1,5 @@
 // Render the pasted song into the coloured sheet, the chord cards and the practice sequence.
-import { norm, isChord, NC, hueOf, isExt, transpose, pickSpelling, spellPc } from './theory.js';
+import { norm, isChord, NC, chordLook, transpose, pickSpelling, spellPc } from './theory.js';
 import { readHeader, core, isChordLine, isSection, isTabLine, expandInline, tabToNotes } from './tab.js';
 import { voiceSong, setSongScale, walkNotes } from './voicing.js';
 import { prefs } from './prefs.js';
@@ -23,8 +23,9 @@ function headerFacts(lines) {
 function buildSheet(lines, info, T, extra) {
   let prevChord = null;
   const seen = [], seq = []; let out = '', blank = false, cur = null, marks = null, kIdx = 0;
-  const chordSpan = (c, k) => `<span class="ch${isExt(c) ? ' ext' : ''}" data-c="${c}" data-k="${k}" style="--h:${hueOf(c)}">${esc(c)}</span>`;
-  const ly = (txt, o) => !txt ? '' : o && o.name ? `<span class="ly${isExt(o.name) ? ' ext' : ''}" data-c="${o.name}" data-k="${o.k}" style="--h:${hueOf(o.name)}">${esc(txt)}</span>` : esc(txt);
+  const span = (kind, txt, c, k) => { const { cls, style } = chordLook(c); return `<span class="${kind}${cls}" data-c="${c}" data-k="${k}" style="${style}">${esc(txt)}</span>`; };
+  const chordSpan = (c, k) => span('ch', c, c, k);
+  const ly = (txt, o) => !txt ? '' : o && o.name ? span('ly', txt, o.name, o.k) : esc(txt);
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (!l.trim()) { if (!blank) out += '\n'; blank = true; marks = null; continue; } blank = false;

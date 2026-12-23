@@ -1,5 +1,5 @@
 // Chord cards: a small keyboard diagram per chord in the song, sized to fit the side panel.
-import { PC, mod12, parse, hueOf, isExt, isMinor, spellPc } from './theory.js';
+import { PC, mod12, parse, hueOf, isExt, chordLook, isMinor, spellPc } from './theory.js';
 import { voiceSong, toNotes } from './voicing.js';
 import { kbr } from './prefs.js';
 import { inversionOf } from './inversions.js';
@@ -46,9 +46,9 @@ function card(name, notes, h) {
       lab += `<text class="n" x="${lx}" y="${92 + row * 12}" text-anchor="middle" font-size="13" font-weight="600">${nm}</text>`;
     }
   }
-  const inv = inversionOf(name, notes.filter(n => n[1] === 'R').map(n => n[0]));
+  const look = chordLook(name), inv = inversionOf(name, notes.filter(n => n[1] === 'R').map(n => n[0]));
   const badge = inv ? `<button class="inv-ic" data-why="${esc(inv.why)}" aria-label="${inv.tag}: ${esc(inv.why)}">${INV_ICON}</button>` : '';
-  return `<div class="card${isExt(name) ? ' ext' : ''}" data-c="${name}" style="--h:${h}">${badge}<svg viewBox="0 0 ${VBW} ${VBH}" font-family="system-ui,sans-serif" role="img" aria-label="${name} piano chord"><title>${name}</title><text class="ttl" x="0" y="16" font-size="18" font-weight="800">${name}</text>${w}${b}${lab}</svg></div>`;
+  return `<div class="card${look.cls}" data-c="${name}" style="${look.style}">${badge}<svg viewBox="0 0 ${VBW} ${VBH}" font-family="system-ui,sans-serif" role="img" aria-label="${name} piano chord"><title>${name}</title><text class="ttl" x="0" y="16" font-size="18" font-weight="800">${name}</text>${w}${b}${lab}</svg></div>`;
 }
 
 // Draw a card for every distinct chord. `names`/`vox` are the song's chord sequence and its voicings:
