@@ -36,6 +36,7 @@ body.practicing #sheet .ch,body.practicing #sheet .ly{cursor:pointer}
 .sec{color:var(--mut)}
 .ch{--c:oklch(var(--L) var(--C) var(--h));}
 .ch{color:var(--c);font-weight:800;cursor:pointer;text-decoration:underline 2px;text-underline-offset:3px}
+.ch:not(.on) .bass{color:oklch(var(--L) var(--C) var(--hb))}
 .ch.on{background:var(--c);color:var(--bg);text-decoration:none}
 .ly.on{outline:2px solid oklch(var(--L) var(--C) var(--h));outline-offset:1px;border-radius:2px}
 body.from-card #sheet .ch:not(.on),body.from-card #sheet .ly:not(.on),body.from-card #sheet .tab,body.from-card #sheet .notes{opacity:.25}

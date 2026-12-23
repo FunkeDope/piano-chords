@@ -32,6 +32,9 @@ export const ROOT_HUE = [WHEEL.C, 40, WHEEL.D, 78, WHEEL.E, WHEEL.F, 195, WHEEL.
 export const hueOf = c => { const p = parse(c); return p ? ROOT_HUE[PC[p.root]] : 0; };
 export const isExt = c => { const p = parse(c); return !!p && !!((p.ext && p.ext !== '5') || p.sus || p.alts || /dim|aug|\+|°|ø/.test(p.q)); };
 
+// slash chord (C/E) -> its bass note and that note's colour, else null
+export function slashBass(c) { const p = parse(c); return p && p.bass && PC[p.bass] !== PC[p.root] ? { note: p.bass, hue: ROOT_HUE[PC[p.bass]] } : null; }
+
 export function intervals(p) {
   const q = p.q, minor = isMinor(q), dim = /^(dim|°)$/.test(q), half = q === 'ø', aug = /^(aug|\+)$/.test(q), maj = /^(maj|Maj|M)$/.test(q);
   if (p.ext === '5') return [0, 7];

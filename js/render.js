@@ -1,5 +1,5 @@
 // Render the pasted song into the coloured sheet, the chord cards and the practice sequence.
-import { norm, isChord, NC, hueOf, isExt, transpose, pickSpelling, spellPc } from './theory.js';
+import { norm, isChord, NC, hueOf, isExt, slashBass, transpose, pickSpelling, spellPc } from './theory.js';
 import { readHeader, core, isChordLine, isSection, isTabLine, expandInline, tabToNotes } from './tab.js';
 import { voiceSong, setSongScale, walkNotes } from './voicing.js';
 import { prefs } from './prefs.js';
@@ -23,8 +23,12 @@ function headerFacts(lines) {
 function buildSheet(lines, info, T, extra) {
   let prevChord = null;
   const seen = [], seq = []; let out = '', blank = false, cur = null, marks = null, kIdx = 0;
-  const chordSpan = (c, k) => `<span class="ch${isExt(c) ? ' ext' : ''}" data-c="${c}" data-k="${k}" style="--h:${hueOf(c)}">${esc(c)}</span>`;
-  const ly = (txt, o) => !txt ? '' : o && o.name ? `<span class="ly${isExt(o.name) ? ' ext' : ''}" data-c="${o.name}" data-k="${o.k}" style="--h:${hueOf(o.name)}">${esc(txt)}</span>` : esc(txt);
+  // a slash chord's bass letter is written in the bass note's own colour
+  const chordText = c => { const b = slashBass(c); return b ? `${esc(c.slice(0, -b.note.length))}<span class="bass" style="--hb:${b.hue}">${b.note}</span>` : esc(c); };
+  const chordSpan = (c, k) => `<span class="ch${isExt(c) ? ' ext' : ''}" data-c="${c}" data-k="${k}" style="--h:${hueOf(c)}">${chordText(c)}</span>`;
+  // blank gaps after the words stay uncoloured, so shading never makes empty boxes
+  const ly = (txt, o) => { const words = txt.replace(/\s{2,}$/, ''); return lyWords(words, o) + txt.slice(words.length); };
+  const lyWords = (txt, o) => !txt ? '' : o && o.name ? `<span class="ly${isExt(o.name) ? ' ext' : ''}" data-c="${o.name}" data-k="${o.k}" style="--h:${hueOf(o.name)}">${esc(txt)}</span>` : esc(txt);
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (!l.trim()) { if (!blank) out += '\n'; blank = true; marks = null; continue; } blank = false;
